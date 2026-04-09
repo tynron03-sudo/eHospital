@@ -1,0 +1,56 @@
+{%extends 'starter-page.html'%}
+
+
+{%load static%}
+
+{%block content%}
+<h1 class="text-center">All Appointments</h1>
+<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat sint officia ab voluptate, consequatur mollitia modi quibusdam error neque nobis dolores id veniam velit quae odit doloribus, fugit minima quam.
+Distinctio libero perspiciatis perferendis eaque corrupti laborum mollitia, temporibus animi rem eius porro sequi possimus deleniti odit repudiandae facilis delectus eum corporis in repellat accusantium molestias ad qui ea. Repudiandae!</p>
+
+<table class="table table-danger" >
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Phonenumber</th>
+<th>Date and Time</th>
+<th>Department</th>
+<th>Doctor</th>
+<th>Message</th>
+<th>Actions</th>
+</tr>
+{% for allappointment in allappointments %}
+<tr>
+<td>{{ allappointment.name }}</td>
+<td>{{ allappointment.email }}</td>
+<td>{{ allappointment.phonenumber }}</td>
+<td>{{ allappointment.datetime }}</td>
+<td>{{ allappointment.department }}</td>
+<td>{{ allappointment.doctor }}</td>
+<td>{{ allappointment.message }}</td>
+
+<td>
+    <a href="/edit/{{ allappointment.id }}" class="btn btn-outline-dark">Edit</a>
+    <a href="/delete/{{ allappointment.id }}" class="btn btn-outline-warning">Delete</a>
+    <a href="{% url 'pay' %}"class="btn btn-outline-success">Pay</a>
+</td>
+</tr>
+{% endfor %}
+
+
+
+
+</table>
+{% for message in messages %}
+        
+        <p class="alert alert-dark">{{ message }}</p>
+
+
+
+        {% endfor %}
+
+
+
+
+
+{%endblock%}

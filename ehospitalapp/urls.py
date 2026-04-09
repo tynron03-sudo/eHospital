@@ -22,4 +22,26 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('home/', views.home, name='home'),
     path('starter/', views.starter, name='starter'),
+    path('about/', views.about, name='about'),
+    path('appointments/', views.appointments, name='appointments'),
+    path('show/', views.show, name='show'),
+    path('delete/<int:id>/', views.delete, name='delete'),
+    path('edit/<int:id>/', views.edit, name='edit'),
+    path('', views.register, name='register'),
+    path('login_user/', views.login_user, name='login_user'),
+
+
+# Mpesa urls
+path('pay/', views.pay, name='pay'),
+
+
+    path('stk/', views.stk, name='stk'),
+    path('token/', views.token, name='token'),
+    path('transactions/', views.transactions_list, name='transactions'),
+
+
+
+
+
+
 ]

@@ -1,0 +1,42 @@
+{% extends 'starter-page.html' %}
+
+{% load static %}
+
+{% block content %}
+    <!-- Staff Section -->
+    <section id="staff" class="staff section">
+
+      <div class="container">
+
+        <div class="section-title" data-aos="fade-up">
+          <h2>Our Staff</h2>
+          <p>Magnam soluta odio exercitationem reprehenderi</p>
+        </div>
+
+        <div class="row gy-4">
+
+          {% for staff in staffs %}
+          <div class="col-lg-3 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+            <div class="member">
+              <img src="{{ staff.image.url }}" class="img-fluid" alt="">
+              <h4>{{ staff.name }}</h4>
+              <span>{{ staff.position }}</span>
+              <p>
+                {{ staff.description }}
+              </p>
+              <div class="social">
+                <a href=""><i class="bi bi-twitter"></i></a>
+                <a href=""><i class="bi bi-facebook"></i></a>
+                <a href=""><i class="bi bi-instagram"></i></a>
+                <a href=""><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div><!-- End Staff Member -->
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </section><!-- End Staff Section -->
+{% endblock content %}
